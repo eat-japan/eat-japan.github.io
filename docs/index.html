@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japan Dining Card — show your allergy or diet in Japanese</title>
+<meta name="description" content="Free card maker for travelers in Japan. Pick your allergies and dietary needs, show one clear Japanese card to restaurant staff, and let them point to the answer.">
+<meta name="theme-color" content="#c2410c">
+<link rel="canonical" href="https://eat-jp.github.io/">
+<meta property="og:title" content="Japan Dining Card — show your allergy or diet in Japanese">
+<meta property="og:description" content="Free card maker for travelers in Japan. Pick your allergies and dietary needs and show one clear Japanese card to restaurant staff.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eat-jp.github.io/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EHWF25C1RB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EHWF25C1RB');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--o:#c2410c;--g:#15803d;--b:#1d4ed8;--ink:#1c1917;--mut:#57534e;--line:#e7e5e4;--bg:#fff7ed}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 120px}
+h1{font-size:25px;line-height:1.2;margin-top:6px}
+.jp-title{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--o);font-weight:800;font-size:15px;letter-spacing:.04em}
+.lead{color:var(--mut);font-size:14.5px;margin:8px 0 4px}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+h2 i{width:10px;height:10px;border-radius:99px;background:var(--c)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:56px}
+.chip b{font-size:15px}.chip span{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:12.5px;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.chip[aria-pressed=true] b::before{content:"✓ ";color:var(--c)}
+.req{display:flex;flex-direction:column;gap:8px}
+.req button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;text-align:left;font-weight:600;font-size:15px}
+.req button::after{content:"›";float:right;color:var(--b);font-size:20px;line-height:1}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffc;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.go{flex:1;background:var(--o);color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700}
+.go:disabled{background:#d6d3d1}
+.clr{background:none;border:0;color:var(--mut);font-size:14px;padding:8px;text-decoration:underline}
+.note{font-size:12.5px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.note p{margin-bottom:8px}
+details{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+summary{font-weight:700;cursor:pointer}details ul{padding-left:18px;margin-top:8px}details li{margin-bottom:5px}
+/* card view */
+#show{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:10}
+#show.on{display:flex}
+.top{display:flex;align-items:center;gap:8px;background:var(--c);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.top button{background:#fff3;border:0;color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.top span{flex:1;font-size:13px;font-weight:700;letter-spacing:.06em;text-align:center}
+.body{flex:1;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.ja{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:var(--fs,23px);line-height:1.7;font-weight:500;word-break:auto-phrase}
+.ja b{color:var(--c);font-weight:800}
+.ja small{display:block;font-size:.66em;color:#44403c;font-weight:400;line-height:1.5;margin:4px 0}
+.ja p{margin-bottom:.5em}
+.en{font:italic 14px/1.5 Georgia,serif;color:var(--mut);border-top:1px dashed #d6d3d1;margin-top:14px;padding-top:12px}
+.en.off{display:none}
+.staff{background:#fafaf9;border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.staff h3{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:13px;margin-bottom:8px}
+.staff h3 em{display:block;font:400 11px Helvetica,Arial,sans-serif;color:#78716c}
+.ans{display:flex;gap:8px}
+.ans button{flex:1;background:#fff;border:2px solid #a8a29e;border-radius:12px;padding:8px 4px;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:13px;line-height:1.35}
+.ans b{display:block;font-size:26px;line-height:1.1}
+.ans .ok b{color:var(--g)}.ans .chk b{color:#b45309}.ans .ng b{color:#b91c1c}
+.ans button.sel{border-width:3px;background:#fef9c3;border-color:var(--ink)}
+.reply{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;display:none}
+.reply.on{display:block}.reply small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.reply.ok{background:#dcfce7}.reply.chk{background:#fef3c7}.reply.ng{background:#fee2e2}
+</style>
+</head>
+<body>
+<div class="wrap" id="build">
+  <div class="jp-title">食べられないものカード</div>
+  <h1>Japan Dining Card</h1>
+  <p class="lead">Pick what you cannot eat. Show one clear card in Japanese. The staff point to the answer — no Japanese needed.</p>
+
+  <h2 style="--c:var(--o)"><i></i>Allergies</h2>
+  <div class="chips" id="allergy" style="--c:var(--o)"></div>
+  <h2 style="--c:var(--g)"><i></i>Dietary needs</h2>
+  <div class="chips" id="diet" style="--c:var(--g)"></div>
+  <h2 style="--c:var(--b)"><i></i>Quick requests</h2>
+  <div class="req" id="req"></div>
+
+  <details><summary>Good to know before you order</summary><ul>
+    <li><b>Dashi</b> (soup stock) is very often made from fish such as bonito. It is in miso soup, noodle broth and many simmered dishes.</li>
+    <li><b>Soy sauce</b> usually contains wheat.</li>
+    <li><b>Mirin and cooking sake</b> contain alcohol and are common in sauces.</li>
+    <li><b>Tempura and fried food</b>: the batter contains wheat and often egg, and one fryer is often shared.</li>
+  </ul></details>
+
+  <div class="note">
+    <p><b>Please read.</b> This card helps you communicate. It cannot guarantee that a dish is safe. Kitchens may share tools, oil and boiling water, and staff may not know every ingredient. If your allergy is severe, follow your doctor's advice and carry your medication.</p>
+    <p>Free to use. After the first visit, it also opens without a connection. Your choices stay on this device and are not sent anywhere. Visits are counted with Google Analytics. Text drafted with AI assistance (Claude). Made in Japan by Masabi.</p>
+  </div>
+</div>
+<div class="bar" id="bar"><div><button class="clr" id="clr">Clear</button><button class="go" id="go" disabled>Pick at least one</button></div></div>
+
+<div id="show" role="dialog" aria-label="Card">
+  <div class="top"><button id="back">‹ Back</button><span id="kind">CARD</span><button id="tgl">EN</button></div>
+  <div class="body"><div class="ja" id="ja" lang="ja"></div><div class="en" id="en"></div></div>
+  <div class="staff" id="staff"><h3>お店の方へ：指さしでお答えください<em>Staff: please tap or point to your answer</em></h3>
+    <div class="ans">
+      <button class="ok" data-k="ok"><b>○</b>入っていません<br>大丈夫です</button>
+      <button class="chk" data-k="chk"><b>△</b>確認します<br>お待ちください</button>
+      <button class="ng" data-k="ng"><b>×</b>入っています<br>できません</button>
+    </div>
+    <div class="reply" id="reply"></div>
+  </div>
+</div>
+
+<script>
+const A=[
+ ["wheat","Wheat","小麦","しょうゆ・麺・パン粉・天ぷらの衣","soy sauce, noodles, breadcrumbs and batter"],
+ ["egg","Egg","卵","マヨネーズ・衣・つなぎの卵","mayonnaise and batter"],
+ ["milk","Milk & dairy","牛乳・乳製品","バター・チーズ・生クリーム","butter, cheese and cream"],
+ ["shellfish","Shrimp & crab","えび・かに","えび・かにのだし・エキス","shrimp or crab broth and extract"],
+ ["peanut","Peanuts","落花生（ピーナッツ）","ピーナッツ油・ペースト","peanut oil and paste"],
+ ["treenut","Tree nuts","木の実（くるみ・アーモンド・カシューナッツなど）","",""],
+ ["soba","Buckwheat (soba)","そば","そばと同じお湯でゆでた麺","noodles boiled in the same water as soba"],
+ ["fish","Fish","魚","かつおだし・煮干しだし","fish broth such as bonito dashi"],
+ ["soy","Soy","大豆","とうふ・みそ・しょうゆ","tofu, miso and soy sauce"],
+ ["sesame","Sesame","ごま","ごま油","sesame oil"]];
+const D=[
+ ["vegetarian","Vegetarian","肉・魚を食べません","私は<b>肉と魚介類</b>を食べません。<b>かつおや煮干しのだし</b>、肉のスープも食べられません。卵と乳製品は食べられます。","I do not eat meat, fish or seafood, including fish broth (dashi) and meat-based soup. Eggs and dairy are fine."],
+ ["vegan","Vegan","動物性のものを食べません","私は<b>動物性の食べ物</b>を食べません。肉・魚介類・卵・乳製品・はちみつ、<b>かつおや煮干しのだし</b>も食べられません。","I do not eat any animal products: no meat, fish, seafood, eggs, dairy or honey, and no fish broth (dashi)."],
+ ["pork","No pork","豚肉を食べません","私は<b>豚肉</b>を食べません。ベーコン・ハム・ソーセージ・ラード、<b>とんこつスープ</b>も食べられません。","I do not eat pork, including bacon, ham, sausage, lard and pork-bone (tonkotsu) broth."],
+ ["beef","No beef","牛肉を食べません","私は<b>牛肉</b>を食べません。牛のスープ・牛脂も食べられません。","I do not eat beef, including beef broth and beef fat."],
+ ["alcohol","No alcohol","アルコールをとりません","私は<b>アルコール</b>をとりません。料理に使う<b>酒・みりん・ワイン</b>も避けています。","I do not have alcohol. I also avoid sake, mirin and wine used in cooking."],
+ ["raw","No raw fish / raw egg","生の魚・生卵を食べません","私は<b>生の魚</b>と<b>生の卵</b>を食べられません。火をしっかり通したものは食べられます。","I cannot eat raw fish or raw egg. Fully cooked fish and egg are fine."]];
+const R=[
+ ["Please point at what I can eat","<p>さきほどのカードの内容で、<b>私が食べられる料理</b>を、メニューで<b>指さして</b>教えていただけますか？</p>","Based on the card I just showed you, could you point to the dishes on the menu that I can eat?",false],
+ ["Could you check with the kitchen?","<p>お手数ですが、<b>調理の方に確認</b>していただけますか？</p><p>急ぎませんので、お待ちします。</p>","Sorry to trouble you, but could you check with the kitchen? I am not in a hurry and happy to wait.",false],
+ ["No wasabi / not spicy, please","<p><b>わさび抜き</b>でお願いします。</p><p>辛いものが苦手なので、<b>辛くしないで</b>いただけると助かります。</p>","No wasabi, please. I am not good with spicy food, so I would appreciate it if you could make it mild.",false],
+ ["It is OK to say no — thank you","<p>むずかしい場合は、<b>遠慮なく</b>教えてください。ほかのお店を探します。</p><p>確認してくださって、<b>ありがとうございます。</b></p>","If it is difficult, please feel free to tell me. I will look for another restaurant. Thank you very much for checking.",false]];
+const REPLY={ok:["○ It does not contain it — OK to eat.","The staff answered: 入っていません・大丈夫です"],chk:["△ They will check. Please wait a moment.","The staff answered: 確認します・お待ちください"],ng:["× It contains it, or they cannot do it.","The staff answered: 入っています・できません"]};
+const $=id=>document.getElementById(id);
+let sel=new Set(); try{sel=new Set(JSON.parse(localStorage.getItem("jdc")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("jdc",JSON.stringify([...sel]))}catch(e){}};
+function chips(box,list,pre){list.forEach(x=>{const b=document.createElement("button");b.className="chip";b.dataset.id=pre+x[0];b.setAttribute("aria-pressed",sel.has(pre+x[0]));b.innerHTML=`<b>${x[1]}</b><span lang="ja">${x[2].replace(/（.*）/,"")}</span>`;b.onclick=()=>{const id=b.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);if(id==="d:vegan")sel.delete("d:vegetarian");if(id==="d:vegetarian")sel.delete("d:vegan");sync();save()};box.appendChild(b)})}
+function sync(){document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",sel.has(b.dataset.id)));const n=sel.size;$("go").disabled=!n;$("go").textContent=n?`Show my card (${n})`:"Pick at least one"}
+function join(a){return a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
+function compose(){
+  const al=A.filter(x=>sel.has("a:"+x[0])),di=D.filter(x=>sel.has("d:"+x[0]));let ja="",en=[];
+  if(al.length){const names=al.map(x=>x[2]).join("、");
+    ja+=`<p>私は<b>${names}</b>にアレルギーがあります。少しの量でも体調が悪くなります。</p>`;
+    const notes=al.filter(x=>x[3]).map(x=>x[3]).join("、");
+    if(notes)ja+=`<small>（${notes}も食べられません）</small>`;
+    en.push(`I am allergic to ${join(al.map(x=>x[1].toLowerCase().replace("&","and")))}. Even a small amount makes me ill.`);
+    const ne=al.filter(x=>x[4]).map(x=>x[4]);if(ne.length)en.push(`(This includes ${ne.join("; ")}.)`)}
+  di.forEach(x=>{ja+=`<p>${ja?x[3].replace(/^私は/,"また、"):x[3]}</p>`;en.push(x[4])});
+  if(al.length&&!di.length){ja+=`<p>この料理に<b>${al.map(x=>x[2].replace(/（.*）/,"")).join("、")}</b>は入っていますか？</p>`;en.push("Does this dish contain any of these?")}
+  else{ja+=`<p>この料理に、<b>食べられないもの</b>は入っていますか？</p>`;en.push("Does this dish contain anything I cannot eat?")}
+  return {ja,en:en.join(" "),color:al.length?"var(--o)":"var(--g)",kind:al.length&&di.length?"ALLERGY + DIET":al.length?"ALLERGY":"DIET",staff:true,len:ja.replace(/<[^>]+>/g,"").length}}
+function show(c){const s=$("show");s.style.setProperty("--c",c.color);$("kind").textContent=c.kind;$("ja").innerHTML=c.ja;$("en").textContent=c.en;
+  const L=c.len||c.ja.replace(/<[^>]+>/g,"").length;s.style.setProperty("--fs",(L>230?16:L>170?18:L>110?20:L>70?23:26)+"px");
+  $("staff").style.display=c.staff?"":"none";document.querySelectorAll(".ans button").forEach(b=>b.classList.remove("sel"));$("reply").className="reply";
+  s.classList.add("on");$("bar").style.display="none";history.pushState({card:1},"");if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})}
+function hide(){$("show").classList.remove("on");$("bar").style.display=""}
+chips($("allergy"),A,"a:");chips($("diet"),D,"d:");
+R.forEach(r=>{const b=document.createElement("button");b.textContent=r[0];b.onclick=()=>show({ja:r[1],en:r[2],color:"var(--b)",kind:"REQUEST",staff:r[3]});$("req").appendChild(b)});
+$("go").onclick=()=>show(compose());$("clr").onclick=()=>{sel.clear();sync();save()};
+$("back").onclick=()=>history.back();window.onpopstate=hide;
+$("tgl").onclick=()=>$("en").classList.toggle("off");
+document.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ans button").forEach(x=>x.classList.toggle("sel",x===b));const k=b.dataset.k,r=$("reply");r.className="reply on "+k;r.innerHTML=REPLY[k][0]+`<small>${REPLY[k][1]}</small>`});
+sync();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

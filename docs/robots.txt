@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eat-jp.github.io/sitemap.xml
